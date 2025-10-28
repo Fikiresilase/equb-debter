@@ -1,10 +1,15 @@
-import { Tabs } from 'expo-router';
 import React from 'react';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
+import { Link, Tabs } from 'expo-router';
+import { Pressable, useColorScheme } from 'react-native';
+import designSystem from '../../design-system/design';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+function TabBarIcon(props: {
+  name: React.ComponentProps<typeof FontAwesome>['name'];
+  color: string;
+}) {
+  return <FontAwesome size={20} style={{ marginBottom: -3 }} {...props} />;
+}
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -12,22 +17,71 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarActiveTintColor: designSystem.primaryColor,
+        tabBarInactiveTintColor: designSystem.textWeak,
+        tabBarStyle: {
+          backgroundColor: designSystem.cardColor,
+          borderTopColor: designSystem.border,
+          borderTopWidth: 1,
+          paddingBottom: 5,
+          paddingTop: 5,
+          height: 60,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontFamily: 'Poppins-Medium',
+          marginTop: 2,
+        },
+        headerStyle: {
+          backgroundColor: designSystem.backgroundColor,
+          borderBottomColor: designSystem.border,
+          borderBottomWidth: 1,
+        },
+        headerTitleStyle: {
+          color: designSystem.textStrong,
+          fontFamily: 'Poppins-SemiBold',
+          fontSize: 18,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />,
+          headerTitle: 'Equb Debter',
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="calendar"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Calendar',
+          tabBarIcon: ({ color }) => <TabBarIcon name="calendar" color={color} />,
+          headerTitle: 'Payment Calendar',
+        }}
+      />
+      <Tabs.Screen
+        name="equbs"
+        options={{
+          title: 'My Equbs',
+          tabBarIcon: ({ color }) => <TabBarIcon name="group" color={color} />,
+          headerTitle: 'My Equbs',
+        }}
+      />
+      <Tabs.Screen
+        name="payments"
+        options={{
+          title: 'Payments',
+          tabBarIcon: ({ color }) => <TabBarIcon name="credit-card" color={color} />,
+          headerTitle: 'Payment History',
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color }) => <TabBarIcon name="user" color={color} />,
+          headerTitle: 'Profile',
         }}
       />
     </Tabs>
